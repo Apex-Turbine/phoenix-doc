@@ -10,6 +10,7 @@
 ## Native Shared Library Discovery
 
 On Windows, `phoenixpy/__init__.py` automatically registers the Phoenix runtime DLL directories with `os.add_dll_directory(...)`, including:
+
 - `bin/` (`PhoenixCore`, ZMQ, third-party dependencies)
 - Plugin directories: `bin/components/`, `bin/database/`, `bin/file/`, `bin/stream/`, `bin/video/`, `bin/virtual/`
 
@@ -19,6 +20,7 @@ On Linux (or custom standalone layouts), ensure these directories are visible on
 
 > [!IMPORTANT]
 > `phoenixpy` is compiled with **`-DSWIG_PYTHON_STRICT_BYTE_CHAR`**. Python callers must pay attention to `str` vs `bytes`:
+>
 > - Parameters typed as C++ `std::string` / `const std::string&` accept Python `str`.
 > - Parameters typed as raw C strings (`const char*` / `char*`) require or return **`bytes`** (`b"..."`) under SWIG strict byte-char mode.
 

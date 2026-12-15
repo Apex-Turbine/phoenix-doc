@@ -2,15 +2,15 @@
 ## Settings
 
 - Address
-  - IP address of the Datatel Web GUI
-  - Default, 192.168.50.53:80
+    - IP address of the Datatel Web GUI
+    - Default, 192.168.50.53:80
 
 ### Functionality
 
 - Datatel Setup
-  - This button can be pressed to launch Datatel Setup in your default internet browser
+    - This button can be pressed to launch Datatel Setup in your default internet browser
 - Pull Setup
-  - This button **must** be pressed to test the connection and pull setup information from the device
+    - This button **must** be pressed to test the connection and pull setup information from the device
 ___
 ## Phoenix API
 ___
@@ -47,14 +47,14 @@ Double Rate Systems: 215040 S/s
 Component specific global keys:
 
 - ip
-  - Description: The IP address of the Datatel Web GUI
-  - Type: string
-  - Default: 192.168.50.53
+    - Description: The IP address of the Datatel Web GUI
+    - Type: string
+    - Default: 192.168.50.53
 - port
-  - Description: The port of the webserver
-  - Type: integer
-  - Default: 80
+    - Description: The port of the webserver
+    - Type: integer
+    - Default: 80
 - output\_rate
-  - Description: The rate at which the data is output in Hz
-  - Type: number
-  - Default: 10
+    - Description: The rate at which the data is output in Hz
+    - Type: number
+    - Default: 10

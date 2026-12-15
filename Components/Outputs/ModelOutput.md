@@ -20,11 +20,13 @@ Produces model data packets for transmission to viewers and analysis tools.
 ### JSON Setup Keys
 
 This component follows standard input keys:
+
 - sourcename
 - streamid
 
 Component specific global keys:
+
 - port
-  - Description: The port for the server to listen on
-  - Type: integer
-  - Default: -1
+    - Description: The port for the server to listen on
+    - Type: integer
+    - Default: -1

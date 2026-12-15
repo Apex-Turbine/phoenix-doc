@@ -38,6 +38,7 @@ device->disconnect();
 ```
 
 Additional `Device` capabilities:
+
 - **Discovery**: `device->discover(timeoutMs)` scans LAN/buses returning JSON objects (`name`, `host`, `port`, `deviceType`, `typeUUID`, `protocol`, `dataPort`, `requiresAuth`, `discoveredVia`, `metadata`).
 - **Health & Output Binding**: `getHealthStreams()`, `setOutputStreams(bindings)`, `write(msg)`.
 - **Synchronization & Commands**: `getDeviceTime()`, `setDeviceTime(ns)`, `getUtcOffset()`, `enablePtp(bool)`, `setSyncMode(mode)`, `getAvailableCommands(itemId)`, `executeCommand(itemId, cmd)`.
@@ -47,6 +48,7 @@ See [Device Subsystem](../PhoenixCore/Device.md) for supported vendor adapters.
 ## 2. Live Network Streams (`StreamLibrary`, `StreamReceiver`, `StreamTransmitter`)
 
 Load network transport plugins (`FILE` / `STREAM`) via `getStreamLibraryManager()->addPath("bin/stream")` (`STREAM_LIBRARY_SYMBOL "GetStreams"`). Shipped adapters include:
+
 - **`DXPNetReceiver` / `DXPNetTransmitter`**: Native Phoenix ZeroMQ publisher/subscriber transport backed by `ZMQContext` (`Utilities/ZMQ/ZmqContext.hpp`).
 - **`DSNetReceiver`**: Bridge client ingesting live **APEX DS (DS 3.x)** network telemetry directly into Phoenix `Message` pipelines.
 
@@ -55,9 +57,10 @@ See [Stream Subsystem](../PhoenixCore/Stream.md) for receiver callback interface
 ## 3. File I/O (`FileLibrary`, `FileReader`, `FileWriter`)
 
 Load file format plugins via `getFileLibraryManager()->addPath("bin/file")` (`FILE_LIBRARY_SYMBOL "GetFiles"`):
+
 - **Shipped Formats**:
-  - `RwxReader` / `RWXWriter` (`.rwx` extended raw archives)
-  - `DatxReader` / `DatxWriter` (`.datx` indexed block archives)
+    - `RwxReader` / `RWXWriter` (`.rwx` extended raw archives)
+    - `DatxReader` / `DatxWriter` (`.datx` indexed block archives)
 - **APEX-H5 Note**: `APEX-H5` output configuration is documented in [`readme/outputs/apex-h5.md`](../readme/outputs/apex-h5.md) and [`Components/Outputs/HDF5Output.md`](../Components/Outputs/HDF5Output.md). At the `FileLibrary` C++ plugin level, `File/HDF5` headers are currently unimplemented stubs commented out in `File/CMakeLists.txt`.
 
 See [File Subsystem](../PhoenixCore/File.md) for `FileReaderCallback` and random-access query signatures.
@@ -65,6 +68,7 @@ See [File Subsystem](../PhoenixCore/File.md) for `FileReaderCallback` and random
 ## 4. Database I/O (`DatabaseLibrary`, `SQLite` & `PostgreSQL`)
 
 Load database drivers via `getDatabaseLibraryManager()->addPath("bin/database")` (`DATABASE_LIBRARY_SYMBOL "GetDatabases"`):
+
 - **SQLite**: `DXDBReader` / `DXDBWriter` (embedded `.dxdb` / `.sqlite` recordings)
 - **PostgreSQL**: `PostgreSQL Database Reader` / `PsqlDBWriter` (centralized historian storage)
 

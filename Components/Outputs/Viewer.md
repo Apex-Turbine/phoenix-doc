@@ -18,5 +18,6 @@ Produces graphical representations of data.
 ### JSON Setup Keys
 
 This component follows standard input keys:
+
 - sourcename
 - streamid

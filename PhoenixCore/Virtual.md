@@ -92,6 +92,7 @@ classDiagram
 ### Sensor Mapping Constraints
 
 When defining a sensor type in `getSensorInfo()`, the `map_constraint` defines how the sensor projects onto the 3D mesh:
+
 - **`nodal`**: Snaps to the nearest finite element mesh node.
 - **`surface`**: Projects perpendicularly onto the nearest 2D surface element face.
 - **`volume`**: Locates within 3D tetrahedral/hexahedral solid elements.
@@ -155,8 +156,8 @@ sequenceDiagram
 ## Digital Twin Pipeline Filters
 
 - **`SolutionFilter`**: Performs real-time linear combination of modal solution fields:
-  $$\mathbf{S}_{\text{total}}(\mathbf{x}, t) = \sum_{i=1}^{N} c_i(t) \cdot \mathbf{\Phi}_i(\mathbf{x})$$
-  where $\mathbf{\Phi}_i$ is the $i$-th FEA mode shape and $c_i(t)$ is the dynamic contribution factor.
+    $$\mathbf{S}_{\text{total}}(\mathbf{x}, t) = \sum_{i=1}^{N} c_i(t) \cdot \mathbf{\Phi}_i(\mathbf{x})$$
+    where $\mathbf{\Phi}_i$ is the $i$-th FEA mode shape and $c_i(t)$ is the dynamic contribution factor.
 - **`NormalizationFilter`**: Normalizes field magnitudes against baseline operating limits.
 - **`StatAccumulationFilter`**: Computes peak-hold, RMS, and mean stress fields over sliding time windows.
 

@@ -72,11 +72,11 @@ classDiagram
 ```
 
 1. **Source (`ComponentClass::SOURCE`)**: Producer of data into the pipeline. Has no required input streams.
-   - *Class Types*: `device` (hardware), `file` (flat file playback), `store` (local DB/SQLite), `dbms` (database server), `web` (REST/WebSocket), `stream` (ZeroMQ/network topic), `simulator`.
+    - *Class Types*: `device` (hardware), `file` (flat file playback), `store` (local DB/SQLite), `dbms` (database server), `web` (REST/WebSocket), `stream` (ZeroMQ/network topic), `simulator`.
 2. **Processor (`ComponentClass::PROCESSOR`)**: Ingests streams from parent components, performs mathematical or domain-specific transformations, and outputs new streams to child components.
-   - *Class Types*: `processor` (e.g., FFT, EU Scalar, Filter, Order Tracking, Matrix Math).
+    - *Class Types*: `processor` (e.g., FFT, EU Scalar, Filter, Order Tracking, Matrix Math).
 3. **Output (`ComponentClass::OUTPUT`)**: Consumer of data from the pipeline that exports or records data externally.
-   - *Class Types*: `file` (file writer), `store` (database writer), `stream` (network transmitter), `device` (hardware control output).
+    - *Class Types*: `file` (file writer), `store` (database writer), `stream` (network transmitter), `device` (hardware control output).
 4. **Viewer (`ComponentClass::VIEWER`)**: Consumer specialized for visualization, display caching, and UI telemetry.
 
 ---
@@ -556,13 +556,15 @@ For post-processing and offline analysis workflows, `OfflineQueryComponentManage
 
 ### 1. Per-Record Stream Matching & Disambiguation
 When an offline analysis graph uses `StreamSelect` to specify desired streams by logical name:
+
 - **Topological Import (`ensureDesignStreamsImported`)**: If downstream processors have not yet imported streams from `StreamSelect`, `OfflineQueryComponentManager` runs `Component::import` in topological order across all graph sources.
 - **Record Stream Matching (`buildResolvedRecordGraph`)**: Matches each `StreamSelect` stream against each selected database record's streams by **logical name**, **domain**, **units**, **message type**, and **data type**:
-  - **Missing Streams**: Streams absent from a record are pruned from that record's `resolvedGraph` and reported via warnings (`getRecordUnavailableStreams(recordNumber)`), allowing available streams to proceed.
-  - **Multi-Matched Streams**: When a stream matches multiple sources in a database record (e.g. `CH1` recorded under both `RAW` and `Scaled` sources), `inspectRecordResolution()` identifies the candidate sources (`multiMatchedSources`) and per-channel match details (`multiMatchedStreamDetails` of type `streamSelectMatchDetail_t`). `buildResolvedRecordGraph()` clones the stream per matched source using a disambiguated path `<streamSelectUuid>/<dbSourceUuid>/<streamName>` while preserving its user-visible `logicalName`. Sources checked in `selectedSources` are enabled for primary processing and DataViewer display, whereas unchecked sources are retained with `isEnabled() = false` and `settings()["reference_only_stream"] = true` so they remain selectable as independent processor references.
+    - **Missing Streams**: Streams absent from a record are pruned from that record's `resolvedGraph` and reported via warnings (`getRecordUnavailableStreams(recordNumber)`), allowing available streams to proceed.
+    - **Multi-Matched Streams**: When a stream matches multiple sources in a database record (e.g. `CH1` recorded under both `RAW` and `Scaled` sources), `inspectRecordResolution()` identifies the candidate sources (`multiMatchedSources`) and per-channel match details (`multiMatchedStreamDetails` of type `streamSelectMatchDetail_t`). `buildResolvedRecordGraph()` clones the stream per matched source using a disambiguated path `<streamSelectUuid>/<dbSourceUuid>/<streamName>` while preserving its user-visible `logicalName`. Sources checked in `selectedSources` are enabled for primary processing and DataViewer display, whereas unchecked sources are retained with `isEnabled() = false` and `settings()["reference_only_stream"] = true` so they remain selectable as independent processor references.
 
 ### 2. Processor Reference & Channel Selection
 When a processor references secondary or multi-channel streams that match multiple database sources, `inspectRecordResolution()` discovers the multi-matched reference/input channels and `buildResolvedRecordGraph()` resolves each channel or reference to the user's selected source in `resolvedGraph`:
+
 - **`Signal Math` (`SignalMathProcessorComponent`)**: Emits per-channel `referencePromptItem_t` prompts (`<compUuid>|signal_math|<outputStream>|<channelName>`) when an input channel has multiple candidate upstream streams, resolves each channel to the single selected source, sets `originSource = mathSource.name()`, and attaches `processor_path_label` (e.g., `"C1: RAW, C6: Scaled"`).
 - **`FDFT` (`FdftProcessorComponent`)**: Resolves multi-matched digital `trigRef` streams to the single selected trigger source, storing `resolved_trig_ref_json` on each output stream.
 - **`Rev Resample` (`RevResample`)**: Filters out digital trigger timestamp streams from primary channel imports and resolves analog/digital `trigRef` streams to the single selected trigger source, storing `resolved_trig_ref_str`.
@@ -570,6 +572,7 @@ When a processor references secondary or multi-channel streams that match multip
 
 ### 3. On-Demand Subgraph Compilation (`requestDataForStream`)
 Rather than compiling all subgraphs at submission time, `OfflineQueryComponentManager::setup()` registers lightweight descriptors in under $10\text{ ms}$. When a plot trace requests data via `requestDataForStream(query)`:
+
 1. `ensurePipelineCompiled()` builds the minimal subgraph required for that specific output stream from the record's `resolvedGraph`.
 2. `buildPipelineSource()` injects any per-stream `resolved_*` reference overrides into the compiled processor node's settings.
 3. Upstream `StreamSelect` nodes receive `stream_sources` mapping the exact `(source_index, stream_index)` database coordinates to query via targeted SQL disjunctions.

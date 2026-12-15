@@ -11,9 +11,9 @@
 ### Functionality
 
 - Configure
-  - Re-directs to Scanivalve website for setup
+    - Re-directs to Scanivalve website for setup
 - Pull Setup
-  - This button **must** be pressed to test the connection and pull setup information from the device
+    - This button **must** be pressed to test the connection and pull setup information from the device
 ___
 ## Phoenix API
 ___

@@ -5,11 +5,11 @@ Foundational primitives in `PhoenixCore` guarantee unit safety, nanosecond UTC t
 ## 1. `Message` & `Sample<T>`
 
 - **`Message` ([full spec](../PhoenixCore/Message.md))**: Zero-copy smart-buffer (`std::shared_ptr<std::string>`) envelope carrying a **30-byte fixed header** (`m_srcidx`, `m_streamidx`, `m_datatype`, `m_msgtype`, 64-bit `m_tstamp` UTC nanoseconds, 32-bit `m_tdur` duration nanoseconds, float32 `m_delta`, payload size `m_sz`, polymorphic header size `m_hsz`).
-  - Encodes scalars, vectors, matrices, strings, complex spectra (`DATA_CFLOATS`, `DATA_CDOUBLES`), video frames, modal fit solutions (`DATA_SOLUTION_FITS`), and hierarchical **composite trees** (`DATA_MESSAGES`, bundling multiple statistical sub-messages into a single queued envelope).
-  - Carries built-in limit states (`GOOD`, `WARN`, `ALERT`).
+    - Encodes scalars, vectors, matrices, strings, complex spectra (`DATA_CFLOATS`, `DATA_CDOUBLES`), video frames, modal fit solutions (`DATA_SOLUTION_FITS`), and hierarchical **composite trees** (`DATA_MESSAGES`, bundling multiple statistical sub-messages into a single queued envelope).
+    - Carries built-in limit states (`GOOD`, `WARN`, `ALERT`).
 - **`Sample<T>` (`PhoenixCore/DataTypes/Sample.hpp`)**: Floating-point value + `uint64_t` nanosecond domain pair (`std::floating_point T = double`):
-  - `Sample(start_ns, delta_s, sampleIdx, val)` computes exact rounded nanosecond timestamps via `SampleUtils::roundToNearestNanosecond`.
-  - `fromReference(domainReference)` creates zeroed-offset copies safely; `applyDomainShift(shift)` shifts timestamps with underflow protection.
+    - `Sample(start_ns, delta_s, sampleIdx, val)` computes exact rounded nanosecond timestamps via `SampleUtils::roundToNearestNanosecond`.
+    - `fromReference(domainReference)` creates zeroed-offset copies safely; `applyDomainShift(shift)` shifts timestamps with underflow protection.
 
 ## 2. Units & Dimensional Conversions (`Units.hpp`)
 
@@ -18,12 +18,13 @@ Foundational primitives in `PhoenixCore` guarantee unit safety, nanosecond UTC t
 - **Unit Systems**: `SI_SYSTEM` (`0`), `USC_SYSTEM` (`1`), `IMPERIAL_SYSTEM` (`2`), `MIXED_SYSTEM` (`3`), `OTHER_SYSTEM` (`4`).
 - **Affine Conversion**: Converts to/from SI base units using `(scale, offset)` — e.g. Celsius (`1.0`, `+273.15`) vs Fahrenheit (`5.0/9.0`, `+255.3722`) to Kelvin.
 - **High-Throughput Array Functors**:
-  - `unit(targetUnit, outPtr, inPtr, count)` converts contiguous `float*` or `double*` buffers in-place or out-of-place.
-  - `UnitsTable::getUnit(name)`, `UnitsTable::availableUnits(domain, system)`, and `Unit::singleDomainDifference(...)` power unit-aware DSP graphs.
+    - `unit(targetUnit, outPtr, inPtr, count)` converts contiguous `float*` or `double*` buffers in-place or out-of-place.
+    - `UnitsTable::getUnit(name)`, `UnitsTable::availableUnits(domain, system)`, and `Unit::singleDomainDifference(...)` power unit-aware DSP graphs.
 
 ## 3. High-Precision Time Synchronization (`DataTypes/Time/`)
 
 All Phoenix timestamps use 64-bit nanoseconds since Unix epoch UTC (`CommonTimePoint`, `PhoenixTime`):
+
 - **`PhoenixPTP`**: Precision Time Protocol synchronization tracking.
 - **`PhoenixIRIG` & `IRIGProcessor`**: Hardware IRIG-B timecode decoding and `TimecodeReference` alignment.
 - **`PhoenixTimeAdapter` & `TimeAligner`**: Align heterogeneous hardware and software sample streams onto a common monotonic nanosecond baseline.
@@ -31,6 +32,7 @@ All Phoenix timestamps use 64-bit nanoseconds since Unix epoch UTC (`CommonTimeP
 ## 4. Limit Files (`DataTypes/LimitsFile/`)
 
 Manage spectral, modal, order, and static limit envelopes (`ModalLimitParameters`, `OrderLimitParameters`, `StaticLimitParameters`, `InterpolationJson`, `MonitoredLimitsStruct`):
+
 - **`LimitsFileJson`**: Load and serialize structured limit curves and alert thresholds.
 - **`LimitsFileCSV`**: Import/export tabular engineering limit curves from CSV files.
 
@@ -43,6 +45,7 @@ Manage spectral, modal, order, and static limit envelopes (`ModalLimitParameters
 ## 6. Virtual Sensors & Digital Twins (`Virtual/`)
 
 Integrate 3D FEA structural meshes (`ANSYS`, `NASTRAN`, `ABAQUS`, `VTK`) with real-time telemetry (`Virtual.md`):
+
 - **`VirtualModel`**: VTK `vtkMultiBlockDataSet` hierarchy (`Base -> Zone -> Solution Arrays` like VonMises stress or principal strain) with `vtkStaticCellLocator` spatial lookups.
 - **`VirtualSensorManager` & `VirtualController`**: Perform real-time linear superposition (`SolutionFilter`) driven by live physical sensor fit factors (`SolutionFitData`) and emit virtual strain/displacement/pressure/temperature telemetry (`nodal`, `surface`, `volume`, `none` mapping constraints).
 

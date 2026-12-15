@@ -33,68 +33,70 @@ Produces database entries in SQLite.
 ### JSON Setup Keys
 
 This component follows standard input keys:
+
 - sourcename
 - streamid
 
 Component specific global keys:
+
 - storename
-  - Description: The URI for the datastore to open
-  - Type: string
+    - Description: The URI for the datastore to open
+    - Type: string
 - commit_time
-  - Description: The rate at which to commit data to the database
-  - Type: number
-  - Default: 1.0
+    - Description: The rate at which to commit data to the database
+    - Type: number
+    - Default: 1.0
 - threadmode
-  - Description: Specifies the threading model to use in SQLite for database concurrent access
-  - Type: string
-  - Enum: [multi, single, serial]
-  - Default: multi
+    - Description: Specifies the threading model to use in SQLite for database concurrent access
+    - Type: string
+    - Enum: [multi, single, serial]
+    - Default: multi
 - mmap_maxsize
-  - Description: Specifies the maximum size in bytes of the virtual memory space allowed to be used for access caching
-  - Type: integer
-  - Default: 1e9
+    - Description: Specifies the maximum size in bytes of the virtual memory space allowed to be used for access caching
+    - Type: integer
+    - Default: 1e9
 - mmap_size
-  - Description: Specifies the size of the memory mapped space to be pre-allocated in bytes
-  - Type: integer
-  - Default: 500e6
+    - Description: Specifies the size of the memory mapped space to be pre-allocated in bytes
+    - Type: integer
+    - Default: 500e6
 - journal_mode
-  - Description: The Journal mode to be used for the DB. Please reference SQLite Documentation.
-  - Type: string
-  - Enum: [WAL, MEMORY, PERSIST, TRUNCATE, DELETE, OFF]
-  - Default: WAL
+    - Description: The Journal mode to be used for the DB. Please reference SQLite Documentation.
+    - Type: string
+    - Enum: [WAL, MEMORY, PERSIST, TRUNCATE, DELETE, OFF]
+    - Default: WAL
 - sync
-  - Description: The setting for Journal Synchronization. Please reference SQLite Documentation.
-  - Type: string
-  - Enum: [OFF, NORMAL, FULL, EXTRA]
-  - Default: OFF
+    - Description: The setting for Journal Synchronization. Please reference SQLite Documentation.
+    - Type: string
+    - Enum: [OFF, NORMAL, FULL, EXTRA]
+    - Default: OFF
 - tempstore
-  - Description: The setting for the location of temporary tables. Please reference SQLite Documentation.
-  - Type: string
-  - Enum: [DEFAULT, MEMORY, FILE]
-  - Default: MEMORY
+    - Description: The setting for the location of temporary tables. Please reference SQLite Documentation.
+    - Type: string
+    - Enum: [DEFAULT, MEMORY, FILE]
+    - Default: MEMORY
 - threads
-  - Description: The max number of threads to be used for a prepared statement. Please reference SQLite Documentation.
-  - Type: integer
-  - Default: -1
+    - Description: The max number of threads to be used for a prepared statement. Please reference SQLite Documentation.
+    - Type: integer
+    - Default: -1
 - eventmode
-  - Description: Only write when event recording is active
-  - Type: boolean
-  - Default: false
+    - Description: Only write when event recording is active
+    - Type: boolean
+    - Default: false
 - db_parts
-  - Description: table partitioning mode for tablesJSON generation
-  - Type: string
-  - Enum: [none, sources, streams]
-  - Default: none
+    - Description: table partitioning mode for tablesJSON generation
+    - Type: string
+    - Enum: [none, sources, streams]
+    - Default: none
 - db_split_condition
-  - Description: split trigger
-  - Type: string
-  - Enum: [none, size, time, event]
-  - Default: none
+    - Description: split trigger
+    - Type: string
+    - Enum: [none, size, time, event]
+    - Default: none
 - db_split_value
-  - Description: split threshold (seconds for time, bytes for size)
-  - Type: number
-  - Default: 0
+    - Description: split threshold (seconds for time, bytes for size)
+    - Type: number
+    - Default: 0
 - optimize
-  - Description: Index the database when session completes for reading optimization
-  - Type: boolean
-  - Default: false
+    - Description: Index the database when session completes for reading optimization
+    - Type: boolean
+    - Default: false

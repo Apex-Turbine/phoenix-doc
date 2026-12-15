@@ -2,17 +2,17 @@
 ## Settings
 
 - Path
-  - Accessible path to the CADDMAS file
-  - No default, **Must** be present or component will take no action
+    - Accessible path to the CADDMAS file
+    - No default, **Must** be present or component will take no action
 
 ### DAQ Mode Settings
 
 - Playback
-  - Playback speed of the file
-  - Default, 1x
+    - Playback speed of the file
+    - Default, 1x
 - Loop
-  - Toggle playback looping
-  - Default, Off
+    - Toggle playback looping
+    - Default, Off
 ___
 ## Phoenix API
 ___
@@ -27,6 +27,7 @@ Produces single precision vectors for both APEX signals. Parameters only used fo
 ### JSON Setup Keys
 
 Component specific global keys:
+
 - filename
 	- Description: Accessible path to find the CADDMAS file at
 	- Default: NONE, filename **must** be present or component will take no action

@@ -5,11 +5,11 @@
 	- Accessible path to write the APEX-H5 file
 	- No default, **Must** be present or component will take no action
 - Write Interval
-  - Updates per second to commit data to file
-  - Default, 1
+    - Updates per second to commit data to file
+    - Default, 1
 - Event Mode
-  - Only write when event recording is active
-  - Default, disabled
+    - Only write when event recording is active
+    - Default, disabled
 ___
 ## Phoenix API
 ___
@@ -26,14 +26,15 @@ Produces database entries in APEX-H5.
 ### JSON Setup Keys
 
 Component specific global keys:
+
 - storename
-  - Description: The URI for the datastore to open
-  - Type: string
+    - Description: The URI for the datastore to open
+    - Type: string
 - commit_time
-  - Description: The rate at which to commit data to the database
-  - Type: number
-  - Default: 1.0
+    - Description: The rate at which to commit data to the database
+    - Type: number
+    - Default: 1.0
 - eventmode
-  - Type: boolean
-  - Description: Only write when event recording is active
-  - Default: false
+    - Type: boolean
+    - Description: Only write when event recording is active
+    - Default: false

@@ -23,10 +23,11 @@ Produces numeric vector data from APEX-H5 databases.
 ### JSON Setup Keys
 
 Component specific global keys:
+
 - uri
-  - Description: The uri or filename of the APEX-H5 DB file to open
-  - Type: string
+    - Description: The uri or filename of the APEX-H5 DB file to open
+    - Type: string
 - only_data_points
-  - Description: Whether or not to load only events
-  - Type: boolean
-  - Default: false
+    - Description: Whether or not to load only events
+    - Type: boolean
+    - Default: false

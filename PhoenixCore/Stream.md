@@ -40,6 +40,7 @@ graph TD
 ## Non-Virtual Interface (NVI) Architecture
 
 The streaming interfaces follow the **Public Non-Virtual Interface (NVI)** pattern:
+
 - **Public methods** (`connect()`, `disconnect()`, `subscribe()`, `publish()`, `run()`, `stop()`) perform invariant state checks, license checkouts/checkins via `PhoenixLic`, and thread coordination.
 - **Protected virtual methods** (`pConnect()`, `pDisconnect()`, `pSubscribe()`, `pPublish()`, `pRun()`, `pStop()`) are overridden by transport protocol implementations.
 

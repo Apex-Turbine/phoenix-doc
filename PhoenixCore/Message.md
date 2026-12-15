@@ -5,6 +5,7 @@
 The `Message` class (`PhoenixCore/DataTypes/Message.hpp`) is the universal, zero-copy binary data envelope used across the entire Phoenix ecosystem. It encapsulates raw telemetry streams, matrix/tensor buffers, video frames, JSON payloads, digital twin solution fields, and **composite/hierarchical message trees** as they travel between components, network sockets (ZeroMQ), and storage systems (files and databases).
 
 Key architectural capabilities:
+
 - **Zero-Copy Memory Model**: Data and header payloads are managed via reference-counted smart buffers (`std::shared_ptr<std::string>`), enabling fast pipeline dispatch across multiple subscriber nodes.
 - **Fixed & Extensible Headers**: 30-byte fixed metadata packet + polymorphic header extensions (`MessageHeader`, `frameMessageHdr_t`, etc.).
 - **Limit & Health Tracking**: Built-in modal and overall limit evaluation states (`GOOD`, `WARN`, `ALERT`).
@@ -158,34 +159,34 @@ graph TD
 ### Composite Message Rules & Specifications
 
 1. **Top-Level Container Message**:
-   - `datatype`: `Message::DATA_MESSAGES` (`0x08`)
-   - `msgtype`: `Message::MSG_VECTOR_DATA` (`0x05`) for multiple child messages, or `Message::MSG_ENTRY` (`0x02`) for a single wrapped message.
-   - `srcIdx` & `streamIdx`: Assigned to the top-level stream channel.
-   - `tstamp` & `tdur`: Set to the block/interval timestamp and duration.
-   - `delta`: `0.0`.
-   - `m_data`: Contains the contiguous flattened binary bytes of all child messages via `setMessageVector()`.
-   - `MessageHeader`: Holds the aggregated limit state (e.g. `ALERT` if any child is in `ALERT`).
+    - `datatype`: `Message::DATA_MESSAGES` (`0x08`)
+    - `msgtype`: `Message::MSG_VECTOR_DATA` (`0x05`) for multiple child messages, or `Message::MSG_ENTRY` (`0x02`) for a single wrapped message.
+    - `srcIdx` & `streamIdx`: Assigned to the top-level stream channel.
+    - `tstamp` & `tdur`: Set to the block/interval timestamp and duration.
+    - `delta`: `0.0`.
+    - `m_data`: Contains the contiguous flattened binary bytes of all child messages via `setMessageVector()`.
+    - `MessageHeader`: Holds the aggregated limit state (e.g. `ALERT` if any child is in `ALERT`).
 
 2. **Child Messages**:
-   - `srcIdx` & `streamIdx`: **Must match the parent container's `srcIdx` and `streamIdx`** (preserving single-channel routing through the pipeline engine).
-   - Each child maintains its own `datatype` (e.g. `DATA_FLOATS`), `msgtype` (`MSG_ENTRY` or `MSG_VECTOR_DATA`), `tstamp`, `tdur`, `delta`, payload buffer, and `MessageHeader` (with individual `LimitState`).
-   - **Strict Positional Ordering**: The order of child messages in the byte payload must match $1:1$ with the order of child streams defined in the [`StreamJson`](GraphJson.md#hierarchical--composite-streams) definition.
+    - `srcIdx` & `streamIdx`: **Must match the parent container's `srcIdx` and `streamIdx`** (preserving single-channel routing through the pipeline engine).
+    - Each child maintains its own `datatype` (e.g. `DATA_FLOATS`), `msgtype` (`MSG_ENTRY` or `MSG_VECTOR_DATA`), `tstamp`, `tdur`, `delta`, payload buffer, and `MessageHeader` (with individual `LimitState`).
+    - **Strict Positional Ordering**: The order of child messages in the byte payload must match $1:1$ with the order of child streams defined in the [`StreamJson`](GraphJson.md#hierarchical--composite-streams) definition.
 
 3. **Stream Naming Scheme**:
-   - **Top-Level Stream Name**: Follows the standard path format: `<OriginSourceComponent>/<StreamName>` (e.g. `Chassis1/Chan01` or `StatsProcessor/Chan01_Stats`).
-   - **Child Stream Names**: Uses **dot notation** appended to the parent's `name`:
-     - 1-level child: `<OriginSourceComponent>/<StreamName>.<stat>` (e.g. `Chassis1/Chan01.Min`, `Chassis1/Chan01.Max`, `Chassis1/Chan01.RMS`).
-     - Multi-level child: `<OriginSourceComponent>/<StreamName>.<level1>.<level2>` (e.g. `Chassis1/Chan01.Harmonics.H1`).
-   - **Logical Names**: Concise, human-readable name of the specific level/leaf:
-     - Top-level: `"Channel 1"` or `"Channel 1 Statistics"`.
-     - Child stream: `"Min"`, `"Max"`, `"RMS"`, `"myStat"`.
-     - Multi-level child: `"H1"`, `"Harmonic 1"`.
+    - **Top-Level Stream Name**: Follows the standard path format: `<OriginSourceComponent>/<StreamName>` (e.g. `Chassis1/Chan01` or `StatsProcessor/Chan01_Stats`).
+    - **Child Stream Names**: Uses **dot notation** appended to the parent's `name`:
+        - 1-level child: `<OriginSourceComponent>/<StreamName>.<stat>` (e.g. `Chassis1/Chan01.Min`, `Chassis1/Chan01.Max`, `Chassis1/Chan01.RMS`).
+        - Multi-level child: `<OriginSourceComponent>/<StreamName>.<level1>.<level2>` (e.g. `Chassis1/Chan01.Harmonics.H1`).
+    - **Logical Names**: Concise, human-readable name of the specific level/leaf:
+        - Top-level: `"Channel 1"` or `"Channel 1 Statistics"`.
+        - Child stream: `"Min"`, `"Max"`, `"RMS"`, `"myStat"`.
+        - Multi-level child: `"H1"`, `"Harmonic 1"`.
 
 4. **Recursive Multi-Level Trees**:
-   - A child message can itself be of type `DATA_MESSAGES`, enabling N-ary tree structures (e.g., Channel $\rightarrow$ Harmonics $\rightarrow$ Harmonic Components).
+    - A child message can itself be of type `DATA_MESSAGES`, enabling N-ary tree structures (e.g., Channel $\rightarrow$ Harmonics $\rightarrow$ Harmonic Components).
 
 5. **Consumer Access (Plotting & Storage)**:
-   - To plot or store a specific sub-statistic, consumers use $O(1)$ indexing by retrieving the child index from the `StreamJson` tree and unrolling `msg.getMessageVector()[childIndex]`.
+    - To plot or store a specific sub-statistic, consumers use $O(1)$ indexing by retrieving the child index from the `StreamJson` tree and unrolling `msg.getMessageVector()[childIndex]`.
 
 ---
 
@@ -194,9 +195,9 @@ graph TD
 For rapid lookup in stream routing tables, `Message` provides compound integer identifiers:
 
 - **`getLongId()`**: 32-bit integer combining source index and stream index:
-  $$\text{LongID} = (\text{srcIdx} \ll 16) \mid \text{streamIdx}$$
+    $$\text{LongID} = (\text{srcIdx} \ll 16) \mid \text{streamIdx}$$
 - **`getCode()`**: 64-bit integer combining source index, stream index, data type, and message type:
-  $$\text{Code} = (\text{srcIdx} \ll 32) \mid (\text{streamIdx} \ll 16) \mid (\text{dataType} \ll 8) \mid \text{msgType}$$
+    $$\text{Code} = (\text{srcIdx} \ll 32) \mid (\text{streamIdx} \ll 16) \mid (\text{dataType} \ll 8) \mid \text{msgType}$$
 
 ---
 
@@ -357,13 +358,13 @@ graph LR
 ### JSON Container Architecture & Rules
 
 1. **Zero-Copy In-Process Pass-Through**:
-   - `msg.setJson(const nlohmann::json& j)` wraps `j` inside an in-memory `MessageJsonContainer` with magic `0x4D53474A` (`MSGJ`) and sets `m_msgtype = MSG_JSON`.
-   - `m_data` holds a `std::shared_ptr<std::string>` that reinterprets the container pointer and cleans it up with a custom deleter upon destruction.
-   - Calling `msg.getJsonRef()` returns a direct `const nlohmann::json&` reference to the in-memory object in $O(1)$ time with **zero parsing and zero allocations**.
+    - `msg.setJson(const nlohmann::json& j)` wraps `j` inside an in-memory `MessageJsonContainer` with magic `0x4D53474A` (`MSGJ`) and sets `m_msgtype = MSG_JSON`.
+    - `m_data` holds a `std::shared_ptr<std::string>` that reinterprets the container pointer and cleans it up with a custom deleter upon destruction.
+    - Calling `msg.getJsonRef()` returns a direct `const nlohmann::json&` reference to the in-memory object in $O(1)$ time with **zero parsing and zero allocations**.
 
 2. **On-Demand Lazy Serialization & Deserialization**:
-   - **Serialization**: `msg.serialize()` and `msg.serializeData()` only call `json.dump()` when writing across network boundaries (ZeroMQ) or saving to disk/databases.
-   - **Deserialization**: When raw JSON strings are received over the network or loaded from disk, the payload is initially stored as raw string bytes. When `msg.getJsonRef()` or `msg.getJson()` is first invoked, the message **lazily parses** the string into the in-memory container and caches it for future reads.
+    - **Serialization**: `msg.serialize()` and `msg.serializeData()` only call `json.dump()` when writing across network boundaries (ZeroMQ) or saving to disk/databases.
+    - **Deserialization**: When raw JSON strings are received over the network or loaded from disk, the payload is initially stored as raw string bytes. When `msg.getJsonRef()` or `msg.getJson()` is first invoked, the message **lazily parses** the string into the in-memory container and caches it for future reads.
 
 ### C++ JSON Usage Example
 

@@ -5,6 +5,7 @@ Execute real-time streaming pipelines or offline file/database replay graphs usi
 ## Pipeline Configuration: `TableJson` vs. `GraphJson`
 
 Phoenix supports two JSON configuration models:
+
 - **`GraphJson` ([reference](../PhoenixCore/GraphJson.md))**: Native node-and-edge DAG (`datasources` of `SourceJson`, each containing `StreamJson`, `ConditionJson`, `AutomationJson`, and upstream `stream_srcitem_t` links).
 - **`TableJson` ([reference](../PhoenixCore/TableJson.md))**: Channel/stream-centric tabular setup used by setup UIs (`inputs`, `processing_stages`, `streams`, `outputs`). Convert any `TableJson` to an executable `GraphJson` with `StreamTableManager::buildGraphFromTable(tableJson)`.
 
@@ -56,12 +57,12 @@ Built-in and custom components expose a standardized lifecycle and health state 
 
 - **Health State Macros**: `COMP_NEW` (`"unconfigured"`), `COMP_IMPORT` (`"importing"`), `COMP_CONFIGURE` (`"configuring"`), `COMP_READY` (`"ready"`), `COMP_STARTING` (`"starting"`), `COMP_RUNNING` (`"running"`), `COMP_STOPPING` (`"stopping"`), `COMP_STOPPED` (`"stopped"`), `COMP_ERROR` (`"error"`), `COMP_UPDATING` (`"updating"`), `COMP_RESETTING` (`"resetting"`), `COMP_RECORDING` (`"recording"`), `COMP_EVENT_RECORDING` (`"event_recording"`), `COMP_COMPLETED` (`"completed"`).
 - **Virtual Lifecycle & Processing Methods**:
-  - `setup(graph, srcInfo)` — Initialize component settings, streams (`setupStreams`, `validateStreams`), and automations (`setupAutomations`, `buildCondition`, `buildAutomation`)
-  - `import(sj, parents)` — Discover/import streams from connected hardware or files into `SourceJson`
-  - `start()`, `stop()`, `dataReset()`, `reset()` — Execution lifecycle hooks
-  - `process(const Message& msg)` — Pure virtual handler invoked on incoming upstream messages
-  - `info()` — Pure virtual returning `const componentInfo_t&` metadata, supported domains/units, data types, and message types
-  - `commands()`, `requests()`, `command(PhoenixCommand)`, `request(PhoenixRequest)` — Interactive RPC operations (zeroing, recording toggle, status queries)
-  - `sendMsg(msg)` / `sendMsgs(msgs)` — Emit output `Message` envelopes to downstream subscribers
+    - `setup(graph, srcInfo)` — Initialize component settings, streams (`setupStreams`, `validateStreams`), and automations (`setupAutomations`, `buildCondition`, `buildAutomation`)
+    - `import(sj, parents)` — Discover/import streams from connected hardware or files into `SourceJson`
+    - `start()`, `stop()`, `dataReset()`, `reset()` — Execution lifecycle hooks
+    - `process(const Message& msg)` — Pure virtual handler invoked on incoming upstream messages
+    - `info()` — Pure virtual returning `const componentInfo_t&` metadata, supported domains/units, data types, and message types
+    - `commands()`, `requests()`, `command(PhoenixCommand)`, `request(PhoenixRequest)` — Interactive RPC operations (zeroing, recording toggle, status queries)
+    - `sendMsg(msg)` / `sendMsgs(msgs)` — Emit output `Message` envelopes to downstream subscribers
 
 See [Component Architecture](../PhoenixCore/Component.md) for component wiring and `ComponentSubscriptionHandler` queue mechanics.

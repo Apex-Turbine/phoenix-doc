@@ -57,6 +57,7 @@ The `VideoInput::open(source, syncTime)` method accepts uniform resource identif
 ## Video Frame Message Format
 
 Video frames are transported through the Phoenix pipeline as standard `Message` objects configured with:
+
 - **`Message::msg_types_t`**: `MSG_VIDEO_FRAME` (`0x0A`)
 - **`Message::data_types_t`**: `DATA_BYTES` (`0x00`)
 - **Payload**: Raw contiguous pixel buffer (8-bit grayscale, 24-bit RGB/BGR, or 32-bit RGBA).
