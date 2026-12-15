@@ -194,16 +194,16 @@ Streams represent individual data channels produced or consumed by a source. The
 #### Stream Origin and Dependencies (Empty Sources List)
 
 - If `sources` array is **empty**: The source component **creates** this stream (producer of raw data)
-  - Stream `name` follows convention: `<componentName>/<unique-stream-id>`
-  - Example: `SensorDevice1/Temperature`, `FileReader1/Channel01`
-  - The component's `name` is used as the `originSource` value
-  - When the stream is first created, the component sets `originSource` to indicate the component that created it
+    - Stream `name` follows convention: `<componentName>/<unique-stream-id>`
+    - Example: `SensorDevice1/Temperature`, `FileReader1/Channel01`
+    - The component's `name` is used as the `originSource` value
+    - When the stream is first created, the component sets `originSource` to indicate the component that created it
 
 - If `sources` array contains entries: This stream depends on data from other sources' streams (derived/processed)
-  - Stream is created by merging, transforming, or processing other streams
-  - The `sources` array shows all input dependencies with component names and stream identifiers
-  - Stream `name` may include intermediate component path: `<originSource>/<intermediateComponent>/<unique-stream-id>`
-  - Example: `SensorDevice1/FilterProcessor1/FilteredTemperature` (stream from SensorDevice1, after FilterProcessor1)
+    - Stream is created by merging, transforming, or processing other streams
+    - The `sources` array shows all input dependencies with component names and stream identifiers
+    - Stream `name` may include intermediate component path: `<originSource>/<intermediateComponent>/<unique-stream-id>`
+    - Example: `SensorDevice1/FilterProcessor1/FilteredTemperature` (stream from SensorDevice1, after FilterProcessor1)
 
 ```cpp
 // Example 1: Producer stream (empty sources) - component creates raw data
@@ -228,18 +228,18 @@ processorSource.streams().push_back(filteredTemperature);
 #### Stream Naming Convention
 
 - **`name`**: Path-format identifier combining origin component and unique stream identifier within that component
-  - Format: `<originSource>/<uniqueStreamName>`
-  - Examples: `SensorDevice1/Temperature`, `FilterProcessor1/FilteredVoltage`
-  - Used programmatically to access streams
-  - When streams are processed through multiple components and merged (e.g., two scaling operations merged at an FFT), the path extends: `<originSource>/<component1>/<component2>/<uniqueStreamName>`
-  - The merge-point component is responsible for updating names to avoid conflicts
-  - See [Component.md](Component.md#stream-naming-convention) for detailed naming rules
+    - Format: `<originSource>/<uniqueStreamName>`
+    - Examples: `SensorDevice1/Temperature`, `FilterProcessor1/FilteredVoltage`
+    - Used programmatically to access streams
+    - When streams are processed through multiple components and merged (e.g., two scaling operations merged at an FFT), the path extends: `<originSource>/<component1>/<component2>/<uniqueStreamName>`
+    - The merge-point component is responsible for updating names to avoid conflicts
+    - See [Component.md](Component.md#stream-naming-convention) for detailed naming rules
 
 - **`logicalName`**: Human-readable display name (e.g., "Ambient Temperature", "System Pressure Drop")
-  - Used in UIs and user-facing documentation
-  - Can include spaces and special characters
-  - Falls back to `name` if not explicitly set
-  - Logical name should remain consistent even if the stream's physical name path updates during component merging
+    - Used in UIs and user-facing documentation
+    - Can include spaces and special characters
+    - Falls back to `name` if not explicitly set
+    - Logical name should remain consistent even if the stream's physical name path updates during component merging
 
 ```json
 {
@@ -576,6 +576,7 @@ void to_json(JSON& j, const GraphJson::StreamJson& p)
 ```
 
 **Key behaviors:**
+
 - Settings are merged into the stream JSON at the root level
 - Backward compatibility: stores both `dtype`/`mtype` and `typecode`
 - Units converted through `Unit::toJSON()`
@@ -606,6 +607,7 @@ void to_json(JSON& j, const GraphJson::SourceJson& p)
 ```
 
 **Key behaviors:**
+
 - Streams, conditions, and automations nested under `settings`
 - Other configuration stored in `settings` object
 - Properties merged at source root

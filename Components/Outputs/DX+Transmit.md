@@ -20,31 +20,33 @@ Produces data packets for DX+ streams.
 ### JSON Setup Keys
 
 This component follows standard input keys:
+
 - sourcename
 - streamid
 
 Component specific global keys:
+
 - listen_address
-  - Description: The network address for the DXNet Transmit server to listen on
-  - Type: string
-  - Default: "*"
+    - Description: The network address for the DXNet Transmit server to listen on
+    - Type: string
+    - Default: "*"
 - port
-  - Description: The control port for the DXNet Transmit server to listen on
-  - Type: integer
-  - Default: -1
+    - Description: The control port for the DXNet Transmit server to listen on
+    - Type: integer
+    - Default: -1
 - protocol
-  - Description: The transport protocol for the server to listen on
-  - Type: string
-  - Default: tcp
+    - Description: The transport protocol for the server to listen on
+    - Type: string
+    - Default: tcp
 - announce
-  - Description: Whether to enable mDNS service discovery (`_dxnet._tcp.local`) for the server
-  - Type: boolean
-  - Default: true
+    - Description: Whether to enable mDNS service discovery (`_dxnet._tcp.local`) for the server
+    - Type: boolean
+    - Default: true
 - password
-  - Description: Optional authentication password for connected DXNet Receivers
-  - Type: string
-  - Default: ""
+    - Description: Optional authentication password for connected DXNet Receivers
+    - Type: string
+    - Default: ""
 - hwm
-  - Description: Outbound queue high-water mark for the server
-  - Type: integer
-  - Default: 1000000
+    - Description: Outbound queue high-water mark for the server
+    - Type: integer
+    - Default: 1000000

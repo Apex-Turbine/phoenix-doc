@@ -2,15 +2,15 @@
 ## Settings
 
 - Connection Type
-  - Type of Dewesoft connection  acquiring data
-  - Default, DCOM
+    - Type of Dewesoft connection  acquiring data
+    - Default, DCOM
 - Setup File
-  - Path to Dewesoft setup configuration file
+    - Path to Dewesoft setup configuration file
 
 ### Functionality
 
 - Pull Setup
-  - This button **must** be pressed to test the connection and pull setup information from the device
+    - This button **must** be pressed to test the connection and pull setup information from the device
 ___
 ## Phoenix API
 ___
@@ -25,15 +25,16 @@ Receives real-time measurement data streams from Dewesoft acquisition channels.
 ### JSON Setup Keys
 
 Component specific global keys:
+
 - dewesoftnet_address
-  - Description: The IP address of the Datatel Web GUI
-  - Type: string
-  - Default: ""
+    - Description: The IP address of the Datatel Web GUI
+    - Type: string
+    - Default: ""
 - dewesoftnet_type
-  - Description: The type of the Dewesoft device
-  - Type: string
-  - Default: DCOM
+    - Description: The type of the Dewesoft device
+    - Type: string
+    - Default: DCOM
 - dewesoftnet_setup
-  - Description:  The setup file name to use for the Dewesoft system
-  - Type: string
-  - Default: ""
+    - Description:  The setup file name to use for the Dewesoft system
+    - Type: string
+    - Default: ""

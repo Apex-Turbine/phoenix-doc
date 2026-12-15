@@ -3,6 +3,7 @@
 ## Overview
 
 In Phoenix, data pipelines can be configured using two complementary paradigms:
+
 1. **Component-Centric DAG ([`GraphJson`](GraphJson.md))**: The native execution graph where the pipeline is organized around computational nodes (`SourceJson`), with each node listing its output streams and upstream dependencies (`stream_srcitem_t`).
 2. **Stream-Centric Tabular ([`TableJson`](#tablejson-schema-specification))**: A channel-oriented configuration where the pipeline is organized around measurement channels (rows in a setup table), with inputs, processing stages, and output destinations attached to each channel.
 

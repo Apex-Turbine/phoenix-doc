@@ -5,14 +5,14 @@
 	- Directory path for storing continuous monitor recordings
 	- Default, /data/monitor
 - Event Directory
-  - Directory path for storing triggered event recordings
-  - Default, /data/event
+    - Directory path for storing triggered event recordings
+    - Default, /data/event
 - Events Only
-  - Record only triggered events, not continuous data
-  - Default, disabled
+    - Record only triggered events, not continuous data
+    - Default, disabled
 - Group by Sample Rate
-  - Group streams with matching sample rates into single files
-  - Default, disabled
+    - Group streams with matching sample rates into single files
+    - Default, disabled
 ___
 ## Phoenix API
 ___
@@ -30,35 +30,36 @@ Produces DATX files containing recorded data.
 ### JSON Setup Keys
 
 Component specific global keys:
+
 - monitor_directory
-  - Type: string
-  - Default: /data/monitor
-  - Description: The directory to place monitor recordings
-  - Title: Monitor Directory
+    - Type: string
+    - Default: /data/monitor
+    - Description: The directory to place monitor recordings
+    - Title: Monitor Directory
 - event_directory
-  - Type: string
-  - Default: /data/event
-  - Description: The directory to place event recordings,
-  - Title: Event Directory
+    - Type: string
+    - Default: /data/event
+    - Description: The directory to place event recordings,
+    - Title: Event Directory
 - eventmode
-  - type: boolean
-  - default: false
-  - description: Record only data events
-  - title: Events Only
+    - type: boolean
+    - default: false
+    - description: Record only data events
+    - title: Events Only
 - group_by_samplerate
-  - Type: boolean
-  - Default: false
-  - Description: Group streams by sample rate when recording
-  - Title: Group by Sample Rate
+    - Type: boolean
+    - Default: false
+    - Description: Group streams by sample rate when recording
+    - Title: Group by Sample Rate
 - FileParts
-  - Type: string
-  - Enum: [Single File, Sample Rate, Channels]
-  - Default: Single File
+    - Type: string
+    - Enum: [Single File, Sample Rate, Channels]
+    - Default: Single File
 - FileSplitCondition
-  - Type: string
-  - Enum: [None, Time, Size, Event]
-  - Default: None
+    - Type: string
+    - Enum: [None, Time, Size, Event]
+    - Default: None
 - FileSplitValue
-  - Type: number
-  - Default: 0
-  - Description: Split threshold (time in seconds, size in bytes)
+    - Type: number
+    - Default: 0
+    - Description: Split threshold (time in seconds, size in bytes)

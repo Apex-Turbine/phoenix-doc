@@ -102,11 +102,11 @@ for (auto* lib : mgr->getLibraries()) {
 
 ### Implementation Checklist
 1. Inherit from `Device` (`PhoenixCore/Device/Device.hpp`), implementing the protected NVI hooks:
-   - Connection & Lifecycle: `pConnect`, `pDisconnect`, optional `pInitialize`, `pUninitialize`
-   - Hardware Tree & Settings: `pGetDeviceStructure`, `pApplySettings`, optional `pApplyItemSettings`
-   - Streams & Streaming: `pGetStreams`, `pStartStreaming`, `pStopStreaming`, `pWrite`, `pSetOutputStreams`, optional `pGetHealthStreams`, `pDiscover`, `pSetEnabledStreams`
-   - Identity & Licensing: `pGetDeviceInfo`, optional `pGetHardwareIdentifiers`, `pGetHardwareIdentifierForStream`
-   - Time & Commands: `pGetDeviceTime`, `pSetDeviceTime`, `pGetUtcOffset`, `pSetUtcOffset`, `pGetSyncInfo`, `pEnablePtp`, `pGetAvailableCommands`, `pExecuteCommand`
+    - Connection & Lifecycle: `pConnect`, `pDisconnect`, optional `pInitialize`, `pUninitialize`
+    - Hardware Tree & Settings: `pGetDeviceStructure`, `pApplySettings`, optional `pApplyItemSettings`
+    - Streams & Streaming: `pGetStreams`, `pStartStreaming`, `pStopStreaming`, `pWrite`, `pSetOutputStreams`, optional `pGetHealthStreams`, `pDiscover`, `pSetEnabledStreams`
+    - Identity & Licensing: `pGetDeviceInfo`, optional `pGetHardwareIdentifiers`, `pGetHardwareIdentifierForStream`
+    - Time & Commands: `pGetDeviceTime`, `pSetDeviceTime`, `pGetUtcOffset`, `pSetUtcOffset`, `pGetSyncInfo`, `pEnablePtp`, `pGetAvailableCommands`, `pExecuteCommand`
 2. Subclass `DeviceAdapter` (`createDevice()`, `getDeviceName()`, `getDeviceUUID()`, `getDeviceInfo()`).
 3. Export `extern "C"` **`GetDevices()`** returning `PhoenixLibrary<DeviceAdapter>*` (`DeviceLibrary*`, see `Device/ApexDeviceLibrary.cxx`).
 

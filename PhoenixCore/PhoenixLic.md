@@ -75,15 +75,15 @@ sequenceDiagram
 Phoenix licensing distinguishes between **software capabilities** and **hardware devices**, allowing both to be queried, checked out, and validated seamlessly across the **same client connection**:
 
 1. **Software Feature Requests (`checkoutFeature` / `checkoutFeatures`)**:
-   - Validate and allocate capacity seats or tokens for analytical algorithms (e.g. FFT, modal filtering), channel counts, and plugin types.
-   - For applications operating in software-only mode (such as `ApexAnalysis`), software features can be checked out freely without requiring any hardware device serials.
-   - If a feature is designated in the server license as **included** with that application tier (e.g., standard math or filters), `PhoenixLic` satisfies the request **locally and immediately** without generating network traffic.
+    - Validate and allocate capacity seats or tokens for analytical algorithms (e.g. FFT, modal filtering), channel counts, and plugin types.
+    - For applications operating in software-only mode (such as `ApexAnalysis`), software features can be checked out freely without requiring any hardware device serials.
+    - If a feature is designated in the server license as **included** with that application tier (e.g., standard math or filters), `PhoenixLic` satisfies the request **locally and immediately** without generating network traffic.
 
 2. **External Hardware Device Validation (`checkoutHardware`)**:
-   - Hardware validation is **not** used to unlock or validate the software application itself.
-   - Instead, when an application connects to an external physical hardware unit (such as a Mecalc, NI DAQ, or Scanivalve chassis), the driver queries the device's hardware vendor and serial number and passes them to `checkoutHardware(vendor, serial, errMsg)`.
-   - The license server validates that the physical device's serial exists within the authorized hardware serial list of the active license.
-   - Both hardware device validation and software feature checkouts are performed on the **same `PhoenixLic` connection**.
+    - Hardware validation is **not** used to unlock or validate the software application itself.
+    - Instead, when an application connects to an external physical hardware unit (such as a Mecalc, NI DAQ, or Scanivalve chassis), the driver queries the device's hardware vendor and serial number and passes them to `checkoutHardware(vendor, serial, errMsg)`.
+    - The license server validates that the physical device's serial exists within the authorized hardware serial list of the active license.
+    - Both hardware device validation and software feature checkouts are performed on the **same `PhoenixLic` connection**.
 
 ---
 
@@ -314,8 +314,8 @@ if __name__ == "__main__":
 1. **Heartbeat Probing**: Every 30 seconds, the monitor thread verifies server liveness via ZeroMQ keepalive frames.
 2. **Reconnection Window**: If communication drops, the client enters a configurable reconnection window (default: 30 seconds, adjustable via `setReconnectTimeoutSeconds(seconds)`).
 3. **Automatic State Reconciliation (`reconcileCheckouts`)**:
-   - When the connection to the server is re-established, the client immediately re-registers its application identity and instance ID.
-   - It re-queries the server's included features list.
-   - It issues an atomic batch checkout request restoring all active, non-included seat reservations held prior to the interruption.
+    - When the connection to the server is re-established, the client immediately re-registers its application identity and instance ID.
+    - It re-queries the server's included features list.
+    - It issues an atomic batch checkout request restoring all active, non-included seat reservations held prior to the interruption.
 4. **Irrecoverable Loss**:
-   - If the reconnection window expires without recovery, `needsRestart()` transitions to `true` and the registered `ConnectionLostCallback` is triggered, notifying the host application to halt pipeline execution cleanly.
+    - If the reconnection window expires without recovery, `needsRestart()` transitions to `true` and the registered `ConnectionLostCallback` is triggered, notifying the host application to halt pipeline execution cleanly.

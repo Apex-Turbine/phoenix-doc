@@ -44,6 +44,7 @@ graph TD
 ## Non-Virtual Interface (NVI) Architecture
 
 The file interfaces implement the **Public Non-Virtual Interface (NVI)** pattern:
+
 - **Public methods** (`open()`, `create()`, `read()`, `write()`, `seek()`, `close()`) handle license checkouts (`PhoenixLic`), state validation (`isOpen()`), error trapping, and byte/time tracking.
 - **Protected virtual methods** (`pOpen()`, `pCreate()`, `pRead()`, `pWrite()`, `pSeek()`, `pClose()`) are implemented by format plugins.
 

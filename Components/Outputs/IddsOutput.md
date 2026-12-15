@@ -20,15 +20,17 @@ Produces IDDS-formatted data packets tagged with node ID for distribution across
 ### JSON Setup Keys
 
 This component follows standard input keys:
+
 - sourcename
 - streamid
 
 Component specific global keys:
+
 - max_transactions
-  - Description: The maximum number of transactions to be processed
-  - Type: integer
-  - Default: 20
+    - Description: The maximum number of transactions to be processed
+    - Type: integer
+    - Default: 20
 - idds_node_id
-  - Description: The IDDS node ID
-  - Type: string
-  - Default: ApexDX+00001
+    - Description: The IDDS node ID
+    - Type: string
+    - Default: ApexDX+00001

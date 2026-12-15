@@ -46,6 +46,7 @@ graph TD
 ## Non-Virtual Interface (NVI) Architecture
 
 The database classes follow the **Public Non-Virtual Interface (NVI)** design pattern:
+
 - **Public methods** (e.g., `connect()`, `getRecords()`, `writeData()`, `beginWrite()`) perform invariant state checks, license checkouts/checkins, error logging, and performance metrics tracking.
 - **Protected virtual methods** (prefixed with `p*`, e.g., `pConnect()`, `pGetRecords()`, `pWriteData()`, `pBeginWrite()`) are overridden by driver implementations.
 

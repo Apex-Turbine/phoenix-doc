@@ -10,12 +10,12 @@
 `PhoenixEngine` hosts a local or network-accessible HTTP REST API (powered by **FastAPI** and **Uvicorn**) alongside an optional desktop system-tray window:
 
 1. **Signal Processing Graph Execution (`/api/graph` & `/api/v2`)**:
-   - Load, configure, start, pause, step, and stop `PhoenixCore` component graphs (`GraphJson`).
-   - Connect hardware acquisition inputs, DSP processors (`FFTProcessor`, `FIRFilter`, `IIRFilter`, `OrderFFT`, `Statistics`, `Triggers`), and output writers/transmitters (`DXNet Transmit`, `DXDB Output`, `PostgreSQLOutput`, `RWXFileWriter`, `DATXFileWriter`).
+    - Load, configure, start, pause, step, and stop `PhoenixCore` component graphs (`GraphJson`).
+    - Connect hardware acquisition inputs, DSP processors (`FFTProcessor`, `FIRFilter`, `IIRFilter`, `OrderFFT`, `Statistics`, `Triggers`), and output writers/transmitters (`DXNet Transmit`, `DXDB Output`, `PostgreSQLOutput`, `RWXFileWriter`, `DATXFileWriter`).
 2. **Telemetry Store Queries (`/api/store` & `/api/v2`)**:
-   - Connect to Phoenix databases and recording files to query record catalogs, stream descriptors, time-series data slices, and discrete events.
+    - Connect to Phoenix databases and recording files to query record catalogs, stream descriptors, time-series data slices, and discrete events.
 3. **Component & Adapter Discovery (`/api/info`)**:
-   - Inspect all loaded C++ component plugins, database adapters, file adapters, and stream adapters along with their identifiers and attribute schemas.
+    - Inspect all loaded C++ component plugins, database adapters, file adapters, and stream adapters along with their identifiers and attribute schemas.
 
 ---
 
@@ -44,13 +44,13 @@ py -3 apps/PhoenixEngine/phoenix.py [OPTIONS]
 Once `PhoenixEngine` is running (default `http://127.0.0.1:8000`):
 
 1. **Interactive OpenAPI Documentation**:
-   - Open **`http://127.0.0.1:8000/docs`** in your web browser to explore and test all endpoints interactively via Swagger UI.
-   - Open **`http://127.0.0.1:8000/redoc`** for ReDoc API reference documentation.
+    - Open **`http://127.0.0.1:8000/docs`** in your web browser to explore and test all endpoints interactively via Swagger UI.
+    - Open **`http://127.0.0.1:8000/redoc`** for ReDoc API reference documentation.
 2. **Primary Endpoint Groups**:
-   - **`GET /api/info/components`**: List all available C++ processing components and port schemas.
-   - **`GET /api/info/databases` / `GET /api/info/files` / `GET /api/info/streams`**: List registered storage and streaming adapters.
-   - **`POST /api/graph`**: Create a new DAG graph session from a `GraphJson` configuration payload.
-   - **`POST /api/graph/{session_id}/start` / `stop` / `pause`**: Control real-time pipeline execution.
-   - **`POST /api/store`**: Open a database or file reader session and query records, streams, and events.
+    - **`GET /api/info/components`**: List all available C++ processing components and port schemas.
+    - **`GET /api/info/databases` / `GET /api/info/files` / `GET /api/info/streams`**: List registered storage and streaming adapters.
+    - **`POST /api/graph`**: Create a new DAG graph session from a `GraphJson` configuration payload.
+    - **`POST /api/graph/{session_id}/start` / `stop` / `pause`**: Control real-time pipeline execution.
+    - **`POST /api/store`**: Open a database or file reader session and query records, streams, and events.
 3. **System Tray Supervisor**:
-   - When running in desktop mode, the Phoenix icon appears in the Windows system tray, allowing you to view server status, inspect the bound port, or cleanly shut down the Uvicorn server.
+    - When running in desktop mode, the Phoenix icon appears in the Windows system tray, allowing you to view server status, inspect the bound port, or cleanly shut down the Uvicorn server.

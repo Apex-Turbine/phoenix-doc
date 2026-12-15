@@ -31,8 +31,8 @@ This document establishes the official port assignment and port ranges for Phoen
 - **Default Port**: `27126`
 - **Assigned Port Range**: `27126` to `27176` (51 ports reserved for multi-instance transmitters and receivers on a single host).
 - **Socket Architecture**:
-  - **Control Channel (REQ / REP)**: Binds to the designated port in the range (e.g. `tcp://0.0.0.0:27126`). Handles `PUB_INFO`, `get_streams`, `query_graphtime`, and `graph` requests.
-  - **Streaming Data Channel (PUB / SUB)**: Binds to an ephemeral port (reported in `PUB_INFO`) or multicast group (`epgm://`) with High Water Mark default of `1,000,000` (1M) and OS send/receive buffers up to `16 MB`.
+    - **Control Channel (REQ / REP)**: Binds to the designated port in the range (e.g. `tcp://0.0.0.0:27126`). Handles `PUB_INFO`, `get_streams`, `query_graphtime`, and `graph` requests.
+    - **Streaming Data Channel (PUB / SUB)**: Binds to an ephemeral port (reported in `PUB_INFO`) or multicast group (`epgm://`) with High Water Mark default of `1,000,000` (1M) and OS send/receive buffers up to `16 MB`.
 - **Discovery**: Services advertise on mDNS (`_dxnet._tcp.local`) or can be discovered by querying `PUB_INFO` across the reserved port range `27126`–`27176`.
 
 ### 2.2 Remote Component Manager (`27100` – `27125`)
