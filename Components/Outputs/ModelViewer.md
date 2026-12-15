@@ -18,5 +18,6 @@ Produces real-time model visualization displays.
 ### JSON Setup Keys
 
 This component follows standard input keys:
+
 - sourcename
 - streamid

@@ -48,50 +48,52 @@ Produces database entries in PostgreSQL.
 ### JSON Setup Keys
 
 This component follows standard input keys:
+
 - sourcename
 - streamid
 
 Component specific global keys:
+
 - uri
-  - Description: The URI for the datastore to open
-  - Type: string
+    - Description: The URI for the datastore to open
+    - Type: string
 - host
-  - Description: The host for the datastore to open
-  - Type: string
-  - Default: localhost
+    - Description: The host for the datastore to open
+    - Type: string
+    - Default: localhost
 - port
-  - Description: The port for the datastore to open
-  - Type: integer
-  - Default: 5432
+    - Description: The port for the datastore to open
+    - Type: integer
+    - Default: 5432
 - username
-  - Description: The username for the datastore to open
-  - Type: string
-  - Default: postgres
+    - Description: The username for the datastore to open
+    - Type: string
+    - Default: postgres
 - password
-  - Description: The password for the datastore to open
-  - Type: string
+    - Description: The password for the datastore to open
+    - Type: string
 - dbname
-  - Description: The database name for the datastore to open
-  - Type: string
-  - Default: postgres
+    - Description: The database name for the datastore to open
+    - Type: string
+    - Default: postgres
 - datatable
-  - Description: The Table to be used for data
-  - Type: string
-  - Default: APEX_DATA
+    - Description: The Table to be used for data
+    - Type: string
+    - Default: APEX_DATA
 - executiontype
-  - Description: The execution type of the store
-  - Type: string
-  - Enum: [Standard, Pipeline, Copy]
-  - Default: Standard
+    - Description: The execution type of the store
+    - Type: string
+    - Enum: [Standard, Pipeline, Copy]
+    - Default: Standard
 - eventmode
-  - Description: Only write when event recording is active
-  - Type: boolean
-  - Default: false
+    - Description: Only write when event recording is active
+    - Type: boolean
+    - Default: false
 - commit_time
-  - Description: The time to commit the data in seconds
-  - Type: number
-  - Default: 1
+    - Description: The time to commit the data in seconds
+    - Type: number
+    - Default: 1
 - num_connections
-  - Description: The number of connections to the database
-  - Type: integer
-  - Default: 0
+    - Description: The number of connections to the database
+    - Type: integer
+    - Default: 0

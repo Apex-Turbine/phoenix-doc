@@ -17,14 +17,14 @@ can be trusted to produce consistent results between them.
 
 ## Settings
 - Trigger Stream: 
-  - Name of a digital trigger stream providing trigger timestamps
-  - Default, None
+    - Name of a digital trigger stream providing trigger timestamps
+    - Default, None
 - PPR (Pulses per Revolution)
     - Number of pulses expected in a single revolution of the system
     - Default: 1.0
 - Reference Stream:
-  - FFT stream to use as phase reference
-  - Default, None
+    - FFT stream to use as phase reference
+    - Default, None
 
 ### Offline Multi-Matched Phase & Trigger Reference Selection
 When the configured **Reference Stream** (`phase_ref_stream`) or **Trigger Stream** (`ref_trigger_stream`) matches multiple upstream sources or FFT paths in an offline database record (for example, `CH6` available as a pre-computed `FFT` in the database and also computed via `RAW -> FFT` or `Scaled -> FFT`), the pre-submit source and reference selection dialog allows the user to select which phase/trigger reference source to use via combo boxes under `Phase Reference` and `Trigger Reference`. Each selected reference is bound into the compiled subgraph for that processor.
@@ -47,31 +47,33 @@ time-aligned reference stream spectrum.
 ### JSON Setup Keys
 
 Component specific global keys:
+
 - `ref_trigger_stream`
-  - Description: The trigger reference stream
-  - Type: String
-  - Default: ""
+    - Description: The trigger reference stream
+    - Type: String
+    - Default: ""
 - `ref_trigger_source`
-  - Description: The trigger reference source component
-  - Type: String
-  - Default: ""
+    - Description: The trigger reference source component
+    - Type: String
+    - Default: ""
 - `ref_trigger_ppr`
-  - Description: The pulses per revolution of the tach device
-  - Type: number
-  - Default: 1.0
+    - Description: The pulses per revolution of the tach device
+    - Type: number
+    - Default: 1.0
 - `phase_ref_stream`
-  - Description: The FFT stream used as phase reference (per-bin subtraction)
-  - Type: String
-  - Default: ""
+    - Description: The FFT stream used as phase reference (per-bin subtraction)
+    - Type: String
+    - Default: ""
 - `phase_ref_source`
-  - Description: Optional source component identifier for the phase reference stream
-  - Type: String
-  - Default: ""
+    - Description: Optional source component identifier for the phase reference stream
+    - Type: String
+    - Default: ""
 
 Per-stream resolved settings (offline perturbation expansion):
+
 - `resolved_phase_ref_stream` / `resolved_phase_ref_source`
-  - Description: Per-stream disambiguated phase reference stream and source injected into the compiled subgraph during offline perturbation compilation.
-  - Type: String
+    - Description: Per-stream disambiguated phase reference stream and source injected into the compiled subgraph during offline perturbation compilation.
+    - Type: String
 - `resolved_ref_trigger_stream` / `resolved_ref_trigger_source`
-  - Description: Per-stream disambiguated digital trigger reference stream and source injected into the compiled subgraph during offline perturbation compilation.
-  - Type: String
+    - Description: Per-stream disambiguated digital trigger reference stream and source injected into the compiled subgraph during offline perturbation compilation.
+    - Type: String

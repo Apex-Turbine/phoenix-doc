@@ -2,24 +2,24 @@
 ## Settings
 
 - Component Settings
-  - Broadcast Port
-    - UDP port used for device discovery and communication with the HGL device.
-    - Default, 19999
-  - Node Settings
-    - Per-node configuration options
-    - Default, none
+    - Broadcast Port
+        - UDP port used for device discovery and communication with the HGL device.
+        - Default, 19999
+    - Node Settings
+        - Per-node configuration options
+        - Default, none
 - Stream Settings
-  - Hardware Settings
-    - Hardware-specific configuration for each stream/channel
-    - Default, none
-  - Node Settings
-    - Per-node configuration options
-    - Default, none
+    - Hardware Settings
+        - Hardware-specific configuration for each stream/channel
+        - Default, none
+    - Node Settings
+        - Per-node configuration options
+        - Default, none
 
 ### Functionality
 
 - Pull Setup
-  - This button **must** be pressed to test the connection and pull setup information from the device
+    - This button **must** be pressed to test the connection and pull setup information from the device
 ___
 ## Phoenix API
 ___
@@ -36,11 +36,12 @@ Time-synchronized numeric vector data streams from all enabled channels on each 
 ### JSON Setup Keys
 
 Component specific global keys:
+
 - broadcast_port
-  - Description: The port of the webserver
-  - Type: integer
-  - Default: 19999
+    - Description: The port of the webserver
+    - Type: integer
+    - Default: 19999
 - node_settings
-  - Title: Node Settings
-  - Default: []
-  - Type: array
+    - Title: Node Settings
+    - Default: []
+    - Type: array

@@ -23,6 +23,7 @@ Produces static fit analysis results.
 ### JSON Setup Keys
 
 Component specific global keys:
+
 - limitsfile_limits_filepath
     - Type: string
     - Description: File path to JSON specifying limits

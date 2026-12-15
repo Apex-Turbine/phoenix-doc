@@ -36,41 +36,43 @@ Produces order-based FFT results.
 ### JSON Setup Keys
 
 This component follows standard input keys:
+
 - name
 - units
 - streamid
 - sourcename
 
 Component specific global keys:
+
 - order_resolution
-  - Title: Order Resolution
-  - Type: number
-  - Description: The desired order resolution of the Order FFT
-  - Default: 1
+    - Title: Order Resolution
+    - Type: number
+    - Description: The desired order resolution of the Order FFT
+    - Default: 1
 - max_order
-  - Title: Maximum Order for DFT Size
-  - Type: integer
-  - Description: The maximum order to compute. This is used to determine FFT size
-  - Default: -1
+    - Title: Maximum Order for DFT Size
+    - Type: integer
+    - Description: The maximum order to compute. This is used to determine FFT size
+    - Default: -1
 - dft_size
-  - Title: DFT Block Size
-  - Type: integer
-  - Enum: ["128", "256", "512", "1024", "2048", "4096", "8192", "16384", "32768", "65536", "131072"]
-  - Description: Number of samples from input data used to calculate FFT
-  - Default: 1024
+    - Title: DFT Block Size
+    - Type: integer
+    - Enum: ["128", "256", "512", "1024", "2048", "4096", "8192", "16384", "32768", "65536", "131072"]
+    - Description: Number of samples from input data used to calculate FFT
+    - Default: 1024
 - dft_window
-  - Title: DFT Window
-  - Type: string
-  - Enum: ["None", "Hamming", "Blackman-Harris", "Nuttall", "Blackman", "Flat-Top"]
-  - Description: The window function applied to the DFT
-  - Default: Blackman-Harris
+    - Title: DFT Window
+    - Type: string
+    - Enum: ["None", "Hamming", "Blackman-Harris", "Nuttall", "Blackman", "Flat-Top"]
+    - Description: The window function applied to the DFT
+    - Default: Blackman-Harris
 - dft_scaling
-  - Title: DFT Scaling
-  - Type: string
-  - Enum: ["P2P", "Peak", "RMS", "Average"]
-  - Description: The DFT Peak scaling method
+    - Title: DFT Scaling
+    - Type: string
+    - Enum: ["P2P", "Peak", "RMS", "Average"]
+    - Description: The DFT Peak scaling method
 - order_list
-  - Title: Order List
-  - Type: array
-  - Description: List of orders to compute
-  - Items: number
+    - Title: Order List
+    - Type: array
+    - Description: List of orders to compute
+    - Items: number

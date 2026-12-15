@@ -9,6 +9,7 @@
 ### Offline Multi-Matched Input Channel Selection
 
 When used in offline analysis with input channels that match multiple database sources in a record (for example, `CH1` and `CH6` available in both `RAW` and `Scaled` sources):
+
 - Prior to building the pipeline, the source and reference selection dialog displays the **Signal Math** processor as a tree node, with a child group node for each output stream (e.g., `TestStream`) and leaf rows for each multi-matched input channel (e.g., `CH1`, `CH6`) paired with a combo box (`RAW`, `Scaled`).
 - The selected source for each input channel is bound to that math expression and evaluated in its isolated pipeline.
 - In the DataViewer stream tree, the computed output stream (e.g., `TestStream`) appears directly under the **Signal Math** component (since Signal Math is its origin source).
@@ -28,12 +29,14 @@ Produces mathematically synthesized numeric vector data streams owned by the Sig
 ### JSON Setup Keys
 
 Component specific global keys:
+
 - `math_ops`
     - Description: Array of operation objects, or JSON strings encoding those objects. Each operation has `"result"` and `"expr"` fields, for example `{"result": "TestStream", "expr": "{CH1} + {CH6}", "units": "Volts"}`. The optional `"units"` string selects a registered output value unit; omitted or empty means automatic. Unknown units are rejected during import.
     - Type: array
     - `$require_import`: true
 
 Per-stream resolved settings (offline perturbation expansion):
+
 - `resolved_math_expression`
     - Description: Optional per-stream expression override injected by `OfflineQueryComponentManager` when an expression is expanded across disambiguated multi-source input streams.
     - Type: string

@@ -34,35 +34,37 @@ Produces single precision complex vectors containing DFT result.
 ### JSON Setup Keys
 
 This component follows standard input keys:
+
 - name
 - units
 - streamid
 - sourcename
 
 Component specific global keys:
+
 - dft_resolution
-  - Title: DFT Resolution
-  - Description: The desired frequency resolution of the DFT
-  - Type: number
-  - Default: 100
+    - Title: DFT Resolution
+    - Description: The desired frequency resolution of the DFT
+    - Type: number
+    - Default: 100
 - dft_overlap
-  - Title: DFT Overlap
-  - Description: The % Overlap for the DFT
-  - Type: number
-  - Default: 0
+    - Title: DFT Overlap
+    - Description: The % Overlap for the DFT
+    - Type: number
+    - Default: 0
 - dft_zoom
-  - Title: DFT Zoom
-  - Description: The % Zoom for the DFT
-  - Type: number
-  - Default: 100
+    - Title: DFT Zoom
+    - Description: The % Zoom for the DFT
+    - Type: number
+    - Default: 100
 - dft_window
-  - Title: DFT Window
-  - Description: The window function applied to the DFT
-  - Type: string
-  - Enum: [None, Hamming, Blackman-Harris, Nuttall, Blackman, Flat-Top]
-  - Default: Blackman-Harris
+    - Title: DFT Window
+    - Description: The window function applied to the DFT
+    - Type: string
+    - Enum: [None, Hamming, Blackman-Harris, Nuttall, Blackman, Flat-Top]
+    - Default: Blackman-Harris
 - dft_scaling
-  - Title: DFT Scaling
-  - Description: The DFT Peak scaling method
-  - Type: string
-  - Enum: [P2P, Peak, RMS, Average]
+    - Title: DFT Scaling
+    - Description: The DFT Peak scaling method
+    - Type: string
+    - Enum: [P2P, Peak, RMS, Average]

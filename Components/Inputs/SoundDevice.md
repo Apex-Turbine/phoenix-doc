@@ -29,6 +29,7 @@ Produces 2 channels of 16-bit integer vectors.
 ### JSON Setup Keys
 
 Component specific global keys:
+
 - card_index
     - Description: The Index of the sound card to use
     - Type: integer

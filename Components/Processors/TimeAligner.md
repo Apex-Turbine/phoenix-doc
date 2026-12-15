@@ -28,6 +28,7 @@ Produces time-aligned numeric vector data streams.
 ### JSON Setup Keys
 
 Component specific global keys:
+
 - talign_mode
     - Type: string
     - Enum: ["irig", "offset"]

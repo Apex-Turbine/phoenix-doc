@@ -73,6 +73,7 @@ bool initPhoenixLicensing() {
 ```
 
 At shutdown, release checked-out features/hardware and disconnect:
+
 - `lic.checkinFeature(...)`
 - `lic.checkinHardware(...)`
 - `lic.disconnect()`

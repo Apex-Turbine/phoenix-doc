@@ -32,6 +32,7 @@ Produces mode fit analysis results with frequency and modal assurance criteria.
 ### JSON Setup Keys
 
 Component specific global keys:
+
 - limitsfile_limits_filepath
     - Type: string
     - Description: File path to JSON specifying limits
@@ -60,7 +61,7 @@ Component specific global keys:
             - Type: number
             - Description: Weight coefficient for frequency alignment in the overall fitness calculation
             - Default: 0.5
-          - modefit_modal_fit_weight
-            - Type: number
-            - Description: Weight coefficient for modal assurance criterion in the overall fitness calculation
-            - Default: 0.5
+            - modefit_modal_fit_weight
+                - Type: number
+                - Description: Weight coefficient for modal assurance criterion in the overall fitness calculation
+                - Default: 0.5

@@ -17,12 +17,14 @@ Produces vectors of a result structure.
 ### JSON Setup Keys
 
 This component follows standard input keys:
+
 - name
 - units
 - streamid
 - sourcename
 
 Component specific input keys:
+
 - size
 	- How many samples to use in each FFT pass
 	- Default, 1024
