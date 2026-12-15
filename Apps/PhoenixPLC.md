@@ -16,7 +16,7 @@ flowchart LR
         WRITE["Write Mode (DX+ to PLC)<br/>Reductions, Scale/Clamp, Conditions & Rate Limit"]
     end
 
-    DXP["APEX DX+ / Phoenix DXPNet<br/>(ZeroMQ Streams & mDNS)"]
+    DXP["APEX DX+ / DXNet<br/>(DXNet Streams & mDNS)"]
 
     PLC <-->|"EtherNet/IP (CIP :44818)"| CONN
     CONN --> READ

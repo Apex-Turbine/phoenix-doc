@@ -2,7 +2,7 @@
 ## Settings
 
 - Port
-    - ZMQ Port Number
+    - DXNet Port Number
     - Default, Auto-assigned
 ___
 ## Phoenix API
@@ -24,23 +24,27 @@ This component follows standard input keys:
 - streamid
 
 Component specific global keys:
+- listen_address
+  - Description: The network address for the DXNet Transmit server to listen on
+  - Type: string
+  - Default: "*"
 - port
-  - Description: The port for the server to listen on
+  - Description: The control port for the DXNet Transmit server to listen on
   - Type: integer
   - Default: -1
-- zmq_maxdelay
-  - Description: Maximum delay in seconds
-  - Type: number
-  - Default: 0.1
-- zmq_maxbuffer
-  - Description: Maximum size of the output buffer in bytes
+- protocol
+  - Description: The transport protocol for the server to listen on
+  - Type: string
+  - Default: tcp
+- announce
+  - Description: Whether to enable mDNS service discovery (`_dxnet._tcp.local`) for the server
+  - Type: boolean
+  - Default: true
+- password
+  - Description: Optional authentication password for connected DXNet Receivers
+  - Type: string
+  - Default: ""
+- hwm
+  - Description: Outbound queue high-water mark for the server
   - Type: integer
-  - Default: 10000000
-- zmq_maxalloc
-  - Description: Maximum Allocation size
-  - Type: integer
-  - Default: 1000000000
-- zmq_maxhistory
-  - Description: Maximum history time in seconds
-  - Type: number
-  - Default: 60.0
+  - Default: 1000000

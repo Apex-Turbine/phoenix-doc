@@ -1,8 +1,8 @@
-## SQLite Input
+# DXDB Input
 ## Settings
 
-- SQLite Path
-	- Accessible path to the SQLite file
+- DXDB Path
+	- Accessible path to the DXDB file (`.dxdb` or `.dxdb.index`)
 	- No default, **Must** be present or component will take no action
 - Start Time
     - Start date and time for the query
@@ -18,30 +18,30 @@ ___
 ___
 ### Description
 
-Reads data from SQLite databases and processes it.
+Reads data from DXDB databases and processes it.
 
 ### I/O
 
 Receives database connection parameters and query configurations.
 
-Produces numeric vector data from SQLite databases.
+Produces numeric vector data from DXDB databases.
 
 ### JSON Setup Keys
 
 Component specific global keys:
 - uri
-  - Description: The uri or filename of the SQLite DB file to open (`.dxdb` or `.dxdb.index`)
+  - Description: The uri or filename of the DXDB file to open (`.dxdb` or `.dxdb.index`)
   - Type: string
 - only_data_points
   - Description: Whether or not to load only events
   - Type: boolean
   - Default: false
 - config
-  - Description: Configuration for SQLite connections
+  - Description: Configuration for DXDB connections
   - Type: object
   - Properties:
     - threadmode
-      - Description: Specifies the threading model to use in SQLite for database concurrent access
+      - Description: Specifies the threading model to use for DXDB concurrent access
       - Type: string
       - Enum: [multi, single, serial]
       - Default: multi

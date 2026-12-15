@@ -11,7 +11,7 @@
 
 1. **Signal Processing Graph Execution (`/api/graph` & `/api/v2`)**:
    - Load, configure, start, pause, step, and stop `PhoenixCore` component graphs (`GraphJson`).
-   - Connect hardware acquisition inputs, DSP processors (`FFTProcessor`, `FIRFilter`, `IIRFilter`, `OrderFFT`, `Statistics`, `Triggers`), and output writers/transmitters (`DX+Transmit`, `SQLiteOutput`, `PostgreSQLOutput`, `RWXFileWriter`, `DATXFileWriter`).
+   - Connect hardware acquisition inputs, DSP processors (`FFTProcessor`, `FIRFilter`, `IIRFilter`, `OrderFFT`, `Statistics`, `Triggers`), and output writers/transmitters (`DXNet Transmit`, `DXDB Output`, `PostgreSQLOutput`, `RWXFileWriter`, `DATXFileWriter`).
 2. **Telemetry Store Queries (`/api/store` & `/api/v2`)**:
    - Connect to Phoenix databases and recording files to query record catalogs, stream descriptors, time-series data slices, and discrete events.
 3. **Component & Adapter Discovery (`/api/info`)**:

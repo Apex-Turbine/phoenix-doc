@@ -2,7 +2,7 @@
 ## Settings
 
 - Port
-    - ZMQ Port Number
+    - DXNet Port Number
     - Default, Auto-assigned
 ___
 ## Phoenix API

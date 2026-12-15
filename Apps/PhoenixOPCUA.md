@@ -1,6 +1,6 @@
 # PhoenixOPCUA — DXNet Bridge (OPC UA) User Guide
 
-`DXNet Bridge (OPC UA)` (`PhoenixOPCUA`, executable `dx+opcua.exe`) is a high-performance desktop application and bidirectional bridge between industrial **OPC UA** automation servers/clients and **APEX Phoenix DXPNet** ZeroMQ telemetry streams.
+`DXNet Bridge (OPC UA)` (`PhoenixOPCUA`, executable `dx+opcua.exe`) is a high-performance desktop application and bidirectional bridge between industrial **OPC UA** automation servers/clients and **APEX Phoenix DXNet** telemetry streams.
 
 ---
 
@@ -18,7 +18,7 @@ flowchart LR
         MIRROR["Embedded Read-Only Mirror Server<br/>(opc.tcp :4850)"]
     end
 
-    DXP["APEX DX+ / Phoenix DXPNet<br/>(ZeroMQ Streams & mDNS)"]
+    DXP["APEX DX+ / DXNet<br/>(DXNet Streams & mDNS)"]
 
     OPC <-->|"opc.tcp"| CONN
     CONN --> READ
@@ -49,8 +49,8 @@ flowchart LR
 
 | Service | Default Port | Port Range | Transport | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| **DXNet Transmit Service (`OPC UA -> DX+`)** | `27126` | `27126` – `27176` | ZeroMQ REP + PUB | Control responder (`27126`) and high-rate publisher (`27127`). |
-| **DXNet Receive Discovery (`DX+ -> OPC UA`)** | `27126` | `27126` – `27176` | ZeroMQ REQ + SUB | Target responder port to query `get_streams` / `PUB_INFO`. |
+| **DXNet Transmit Service (`OPC UA -> DX+`)** | `27126` | `27126` – `27176` | DXNet Transmit | Control responder (`27126`) and high-rate publisher (`27127`). |
+| **DXNet Receive Discovery (`DX+ -> OPC UA`)** | `27126` | `27126` – `27176` | DXNet Receiver | Target responder port to query `get_streams` / `PUB_INFO`. |
 | **Embedded Mirror OPC UA Server** | `4850` | `1024` – `65535` | `opc.tcp` | Read-only mirror endpoint (`opc.tcp://0.0.0.0:4850/opcua/bridge/mirror/`). |
 | **Standard OPC UA Server / Test Server** | `4840` | `1024` – `65535` | `opc.tcp` | Default target endpoint (`opc.tcp://127.0.0.1:4840/freeopcua/server/`). |
 | **mDNS Service Discovery** | `5353` | Fixed | UDP Multicast | Advertises `_dxnet._tcp.local` on `224.0.0.251:5353`. |

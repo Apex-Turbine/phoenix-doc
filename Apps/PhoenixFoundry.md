@@ -1,6 +1,6 @@
 # PhoenixFoundry — DX+ DB Manager User Guide
 
-`DX+ DB Manager` (`PhoenixFoundry`, executable `dx+dbmanager.exe`) is the enterprise desktop application for inspecting, visualizing, maintaining, and converting high-rate industrial telemetry databases (`.dxdb`, SQLite, PostgreSQL) and file recordings (`.rwx`, `.datx`) across the Phoenix Ecosystem.
+`DX+ DB Manager` (`PhoenixFoundry`, executable `dx+dbmanager.exe`) is the enterprise desktop application for inspecting, visualizing, maintaining, and converting high-rate industrial telemetry databases (DXDB `.dxdb` / `.dxdb.index`, PostgreSQL) and file recordings (`.rwx`, `.datx`) across the Phoenix Ecosystem.
 
 ---
 
@@ -9,7 +9,7 @@
 ```mermaid
 flowchart TD
     subgraph Adapters["Database & File Adapters"]
-        DB["Database Adapters<br/>(DXDB SQLite & PostgreSQL)"]
+        DB["Database Adapters<br/>(DXDB & PostgreSQL)"]
         FILES["File Adapters<br/>(.rwx & .datx Containers)"]
     end
 
@@ -28,7 +28,7 @@ flowchart TD
 
 ### Core Capabilities
 1. **Inspection & Multi-Database Session Management**:
-   - Connect simultaneously to multiple `.dxdb` (SQLite) and enterprise PostgreSQL databases and switch between active connections using the top ribbon dropdown.
+   - Connect simultaneously to multiple DXDB (`.dxdb` / `.dxdb.index`) and enterprise PostgreSQL databases and switch between active connections using the top ribbon dropdown.
    - Auto-discover physical datasources, signal channels, inter-sample intervals (`delta`), and engineering units (`psi`, `degC`, `V`, `g`, `RPM`, etc.).
    - Inspect hierarchical partition tables (`APEX_DATA`, `DS_DATA`) and discrete event markers (`APEX_DATAPOINT`, `DS_EVENT`) with human-readable UTC and IRIG date-time formatting.
 2. **High-Performance Waveform Visualization & Event Tagging**:
@@ -56,8 +56,8 @@ flowchart TD
 
 | Adapter Display Name | Native Identifier | Extensions / Transport | Role |
 | :--- | :--- | :--- | :--- |
-| **DXDB / SQLite Reader** | `DXDBReader` | `.dxdb`, `.db`, `.sqlite` | Reads SQLite-backed Phoenix recordings (including multi-part partitioned `.dxdb` archives). |
-| **DXDB / SQLite Writer** | `DXDBWriter` | `.dxdb`, `.db`, `.sqlite` | Creates or writes SQLite-backed Phoenix databases (`Single`, `Per Source`, `Per Stream`). |
+| **DXDB Reader** | `DXDBReader` | `.dxdb`, `.dxdb.index`, `.db` | Reads DXDB Phoenix recordings (including multi-part partitioned `.dxdb.index` archives). |
+| **DXDB Writer** | `DXDBWriter` | `.dxdb`, `.dxdb.index`, `.db` | Creates or writes DXDB Phoenix databases (`Single`, `Per Source`, `Per Stream`). |
 | **PostgreSQL Database Reader** | `PostgreSQL Database Reader` | Network / URI | Reads from enterprise PostgreSQL telemetry stores. |
 | **PostgreSQL Database Writer** | `PsqlDBWriter` | Network / URI | Writes records into enterprise PostgreSQL telemetry stores. |
 | **RWX File Reader** | `RwxReader` | `.rwx` | Reads high-throughput RWX binary time-series containers. |
@@ -82,7 +82,7 @@ Upon startup, `DX+ DB Manager` checks out the `FOUNDRY-APP` license feature via 
 ### 3.2 Connecting to & Switching Between Databases
 1. Click **Connect DB** on the top ribbon.
 2. In the **Connect to Database** dialog:
-   - Choose the **Database Adapter** (`DXDB / SQLite Reader` or `PostgreSQL Database Reader`).
+   - Choose the **Database Adapter** (`DXDB Reader` or `PostgreSQL Database Reader`).
    - For file-backed databases, click **Browse...** to select a `.dxdb` file.
    - For network DBMS adapters, fill in the dynamically generated connection parameters (`host`, `port`, `user`, `password`, `database`).
 3. Click **Connect**.
@@ -124,7 +124,7 @@ Upon startup, `DX+ DB Manager` checks out the `FOUNDRY-APP` license feature via 
 
 ### 3.5 Exporting & Importing Binary Files (`.datx`, `.rwx`, `.dxdb`)
 - **Export File (`.datx` / `.rwx`)**: Click **Export File**, select `DATX File Writer` or `RWX File Writer`, choose the range and layout mode (`Single File`, `Channels` / per-stream, or `Sample Rate` / per-source), and click **Export**.Part filenames automatically use `GraphJson` logical names.
-- **Export DXDB**: Click **Export DXDB**, select the destination database writer adapter, target `.dxdb` path, and SQLite partition mode (`Single`, `Per Source`, `Per Stream`), and click **Export**.
+- **Export DXDB**: Click **Export DXDB**, select the destination database writer adapter, target `.dxdb` path, and DXDB partition mode (`Single`, `Per Source`, `Per Stream`), and click **Export**.
 - **Import File**: Click **Import File**, select `RWX File Reader` or `DATX File Reader`, choose the source `.rwx`/`.datx` file, and choose whether to import into the **Current Active DB** or create a **New Database** (which is automatically connected and loaded into the session upon completion).
 
 ### 3.6 Database Maintenance & Merging (`Database Tools`)

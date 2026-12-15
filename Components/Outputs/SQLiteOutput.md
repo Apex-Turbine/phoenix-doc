@@ -1,8 +1,8 @@
-## SQLite Output
+# DXDB Output
 ## Settings
 
 - Store
-	- Accessible path to write the SQLite file
+	- Accessible path to write the DXDB file (`.dxdb` / `.dxdb.index`)
 	- No default, **Must** be present or component will take no action
 - Commit Time
     - Updates per second
@@ -21,14 +21,14 @@ ___
 ___
 ### Description
 
-Writes processed data to SQLite databases.
+Writes processed data to DXDB databases.
 Index-backed shard groups (`.dxdb.index`) are generated transparently when rollover/splitting is enabled.
 
 ### I/O
 
 Receives numeric vector data and database connection parameters.
 
-Produces database entries in SQLite.
+Produces database entries in DXDB.
 
 ### JSON Setup Keys
 
@@ -45,7 +45,7 @@ Component specific global keys:
   - Type: number
   - Default: 1.0
 - threadmode
-  - Description: Specifies the threading model to use in SQLite for database concurrent access
+  - Description: Specifies the threading model to use for DXDB concurrent access
   - Type: string
   - Enum: [multi, single, serial]
   - Default: multi
@@ -58,22 +58,22 @@ Component specific global keys:
   - Type: integer
   - Default: 500e6
 - journal_mode
-  - Description: The Journal mode to be used for the DB. Please reference SQLite Documentation.
+  - Description: The journal mode used for the DXDB database (WAL recommended for concurrent read/write throughput)
   - Type: string
   - Enum: [WAL, MEMORY, PERSIST, TRUNCATE, DELETE, OFF]
   - Default: WAL
 - sync
-  - Description: The setting for Journal Synchronization. Please reference SQLite Documentation.
+  - Description: Journal synchronization durability level for the DXDB database
   - Type: string
   - Enum: [OFF, NORMAL, FULL, EXTRA]
   - Default: OFF
 - tempstore
-  - Description: The setting for the location of temporary tables. Please reference SQLite Documentation.
+  - Description: Storage location for temporary query tables in DXDB
   - Type: string
   - Enum: [DEFAULT, MEMORY, FILE]
   - Default: MEMORY
 - threads
-  - Description: The max number of threads to be used for a prepared statement. Please reference SQLite Documentation.
+  - Description: Maximum number of worker threads used for prepared statements (-1 uses automatic default)
   - Type: integer
   - Default: -1
 - eventmode
